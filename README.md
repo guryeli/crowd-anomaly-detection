@@ -419,3 +419,5 @@ runs them side by side.
 
 This project is released under the GNU Affero General Public License v3.0. See `LICENSE`.
 YOLOv8 is AGPL-3.0, so this code is AGPL-3.0 as well.
+
+The files under `data/` are third-party material: the UMN crowd videos and additional normal-activity videos collected from the internet. They are not covered by this AGPL license. Copyright remains with their owners. Obtain the UMN set with `python scripts/download_datasets.py --datasets umn`.
