@@ -414,3 +414,8 @@ runs them side by side.
 - RAFT (PyTorch) optical flow → more accurate on GPU instead of CPU Farneback
 - Comprehensive benchmark on ShanghaiTech / UCF-Crime
 - LSTM-based temporal anomaly classifier (supervised) as an optional comparison
+
+## License
+
+This project is released under the GNU Affero General Public License v3.0. See `LICENSE`.
+YOLOv8 is AGPL-3.0, so this code is AGPL-3.0 as well.
