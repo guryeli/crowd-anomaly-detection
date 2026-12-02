@@ -30,6 +30,16 @@ UMN_MIRRORS = [
     "http://mha.cs.umn.edu/Movies/Crowd-Activity-All.avi",
 ]
 
+# Five normal (no panic) crowd videos used as negatives: crowd-counting demonstration
+# videos of the same UMN laboratory (https://mha.cs.umn.edu/proj_recognition.shtml).
+UMN_NORMAL = [
+    "http://mha.cs.umn.edu/Movies/crowd_mergeSplit.avi",
+    "http://mha.cs.umn.edu/Movies/crowd_plaza1.avi",
+    "http://mha.cs.umn.edu/Movies/crowd_plaza2.avi",
+    "http://mha.cs.umn.edu/Movies/crowd_roi.avi",
+    "http://mha.cs.umn.edu/Movies/crowd_sidewalk.avi",
+]
+
 UCSD_MIRRORS = [
     "http://www.svcl.ucsd.edu/projects/anomaly/UCSD_Anomaly_Dataset.tar.gz",
 ]
@@ -63,19 +73,17 @@ def download(url: str, dst: Path) -> bool:
 
 
 def get_umn() -> bool:
-    out = VIDEOS_DIR / "umn_crowd_activity_all.avi"
-    if out.exists():
-        print(f"[SKIP] UMN already present: {out}")
-        return True
-    for url in UMN_MIRRORS:
-        if download(url, out):
-            print(
-                "  NOTE: The UMN video is long and contains multiple scenarios.\n"
-                "       Split it with ffmpeg if you need to:\n"
-                "       ffmpeg -i umn_crowd_activity_all.avi -ss 0 -t 30 umn_scenario1.mp4"
-            )
-            return True
-    return False
+    """Downloads the UMN panic video and the five normal videos under their original file
+    names (the names used in data/ground_truth.csv)."""
+    VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
+    ok = True
+    for url in UMN_MIRRORS + UMN_NORMAL:
+        out = VIDEOS_DIR / url.rsplit("/", 1)[-1]
+        if out.exists():
+            print(f"[SKIP] already present: {out}")
+            continue
+        ok = download(url, out) and ok
+    return ok
 
 
 def get_ucsd() -> bool:

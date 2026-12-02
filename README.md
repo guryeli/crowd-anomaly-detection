@@ -246,7 +246,7 @@ Figures produced:
 
 **Data**: `Crowd-Activity-All.avi` (UMN combined video, 11 panic scenarios, 258s
 @30fps, 320×240) + 5 normal side videos (mergeSplit, plaza1, plaza2, roi,
-sidewalk). 6 videos total, ground truth: 1 with anomaly + 5 negatives.
+sidewalk; UMN crowd-counting demonstration videos, see **Data**). 6 videos total, ground truth: 1 with anomaly + 5 negatives.
 
 #### Three-run tuning ablation
 
@@ -415,9 +415,34 @@ runs them side by side.
 - Comprehensive benchmark on ShanghaiTech / UCF-Crime
 - LSTM-based temporal anomaly classifier (supervised) as an optional comparison
 
+## Data
+
+The datasets are **not** included in this repository. Download them from the original sources and place them in `data/videos/` (or run `python scripts/download_datasets.py --datasets umn`, which fetches all six files):
+
+| File | Use | Source |
+|---|---|---|
+| `Crowd-Activity-All.avi` | UMN unusual crowd activity (11 panic episodes) | https://mha.cs.umn.edu/Movies/Crowd-Activity-All.avi — project page: https://mha.cs.umn.edu/proj_events.shtml |
+| `crowd_plaza1.avi` | normal (negative) | https://mha.cs.umn.edu/Movies/crowd_plaza1.avi |
+| `crowd_plaza2.avi` | normal (negative) | https://mha.cs.umn.edu/Movies/crowd_plaza2.avi |
+| `crowd_mergeSplit.avi` | normal (negative) | https://mha.cs.umn.edu/Movies/crowd_mergeSplit.avi |
+| `crowd_roi.avi` | normal (negative) | https://mha.cs.umn.edu/Movies/crowd_roi.avi |
+| `crowd_sidewalk.avi` | normal (negative) | https://mha.cs.umn.edu/Movies/crowd_sidewalk.avi |
+
+The five normal videos are the crowd-counting demonstration videos of the same University of Minnesota laboratory ("Monitoring Crowded Scenes", https://mha.cs.umn.edu/proj_recognition.shtml; Kilambi, Masoud & Papanikolopoulos, *Crowd analysis at mass transit sites*, IEEE ITSC 2006, https://doi.org/10.1109/ITSC.2006.1706832). They contain burned-in counting overlays (boxes, contours, counts) and are used only as negative samples with no panic. Each file remains subject to the terms of its owner.
+
+## Citation
+
+If you use this code, please cite the software archive:
+
+> Güryeli, M. E., & Deniz, C. (2026). *Realtime Surveillance: Source code for face, weapon, abandoned object and crowd anomaly detection* (Version 1.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24743273
+
+This code was developed as part of the master's thesis of M. E. Güryeli at Aydın Adnan Menderes University, supervised by Assoc. Prof. Dr. Coşkun Deniz. A `CITATION.cff` file is provided ("Cite this repository" on GitHub).
+
+**Related repositories** — integrated application: [realtime-surveillance](https://github.com/guryeli/realtime-surveillance) · components: [face-detection](https://github.com/guryeli/face-detection), [face-matching](https://github.com/guryeli/face-matching), [weapon-detection](https://github.com/guryeli/weapon-detection), [abandoned-object-detection](https://github.com/guryeli/abandoned-object-detection), [crowd-anomaly-detection](https://github.com/guryeli/crowd-anomaly-detection).
+
 ## License
 
 This project is released under the GNU Affero General Public License v3.0. See `LICENSE`.
 YOLOv8 is AGPL-3.0, so this code is AGPL-3.0 as well.
 
-The files under `data/` are third-party material: the UMN crowd videos and additional normal-activity videos collected from the internet. They are not covered by this AGPL license. Copyright remains with their owners. Obtain the UMN set with `python scripts/download_datasets.py --datasets umn`.
+The UMN videos are not distributed with this repository and are not covered by this license (see **Data**).
